@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LungCare AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f7ff, #e8f3ff);
+            color: #15365c;
+        }
+
+        header {
+            background: rgba(255,255,255,0.96);
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(20,80,140,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0874c9;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #23466c;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #0874c9;
+        }
+
+        .main {
+            max-width: 1250px;
+            margin: 38px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #d8edff, #8bcaff, #1684d1);
+            border-radius: 22px;
+            padding: 48px;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(20,100,180,0.13);
+            margin-bottom: 42px;
+        }
+
+        .welcome-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            color: #103b69;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #204e7b;
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 17px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.45);
+            color: #075b9f;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .lungs {
+            font-size: 145px;
+            margin-right: 35px;
+            filter: drop-shadow(0 10px 12px rgba(0,70,140,0.15));
+        }
+
+        .section-title {
+            font-size: 25px;
+            margin-bottom: 23px;
+            color: #163c66;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            padding: 28px;
+            border-radius: 19px;
+            box-shadow: 0 7px 25px rgba(30,90,150,0.08);
+            border: 1px solid #e1efff;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(30,100,170,0.14);
+        }
+
+        .symbol {
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            background: #e5f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #173c65;
+        }
+
+        .card p {
+            color: #71849b;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(110deg, #0874c9, #1769aa);
+            color: white;
+            padding: 12px 19px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #075a9e;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: #e5f3ff;
+            color: #0874c9;
+        }
+
+        .secondary:hover {
+            background: #d2eaff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            margin-top: 55px;
+            background: #e4f1ff;
+            color: #617d9b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #1769aa;
+        }
+
+        @media(max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lungs {
+                font-size: 105px;
+                margin-right: 0;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .main {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+
+            .welcome {
+                padding: 28px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .lungs {
+                font-size: 85px;
+                align-self: center;
+                margin-top: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🫁 LungCare AI</div>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout ↗</a>
+    </nav>
+</header>
+
+<div class="main">
+
+    <section class="welcome">
+
+        <div class="welcome-content">
+            <h1>Welcome, {{ session.get('user_name', 'User') }}! 👋</h1>
+
+            <p>
+                Your personal LungCare AI dashboard.
+                Explore AI-powered lung image analysis
+                and manage your prediction activity.
+            </p>
+
+            <div class="tagline">
+                🛡️ Early Detection • Better Care • Healthier Tomorrow
+            </div>
+        </div>
+
+        <div class="lungs">🫁</div>
+
+    </section>
+
+    <h2 class="section-title">▌ Your Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="symbol">🔬</div>
+
+            <h3>Lung Image Analysis</h3>
+
+            <p>
+                Upload a lung tissue image and explore
+                the CNN model's prediction.
+            </p>
+
+            <a href="/" class="btn">Analyze Image →</a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📋</div>
+
+            <h3>Prediction History</h3>
+
+            <p>
+                View your previous uploaded images
+                and their CNN prediction records.
+            </p>
+
+            <a href="/history" class="btn">View History →</a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">👤</div>
+
+            <h3>My Account</h3>
+
+            <p>
+                You are logged in to your
+                personal LungCare AI account.
+            </p>
+
+            <a href="/profile" class="btn secondary">View Profile →</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <strong>LungCare AI</strong> | Academic Project
+    <br>
+    For Educational Purposes Only
+    <br>
+    This system is not a substitute for professional medical diagnosis.
+</footer>
+
+</body>
+</html>
+
+

@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LungCare AI | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f8fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 550px;
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(20, 70, 100, 0.10);
+        }
+
+        .left {
+            background: linear-gradient(145deg, #087eae, #075477);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .medical-icon {
+            font-size: 90px;
+            margin-bottom: 25px;
+        }
+
+        .left h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .left p {
+            line-height: 1.8;
+            color: #e0f4fc;
+            font-size: 14px;
+        }
+
+        .right {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            color: #087eae;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 35px;
+        }
+
+        .right h2 {
+            color: #17324d;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7b8b9a;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #314c62;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce6ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        input:focus {
+            border-color: #087eae;
+            box-shadow: 0 0 0 3px rgba(8,126,174,0.08);
+        }
+
+        button {
+            width: 100%;
+            background: #087eae;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #06678f;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #718397;
+            font-size: 13px;
+        }
+
+        .register a, .back a {
+            color: #087eae;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 30px 20px;
+            }
+
+            .medical-icon {
+                font-size: 55px;
+            }
+
+            .right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+            <div class="medical-icon">🫁</div>
+            <h1>Welcome Back!</h1>
+            <p>
+                Login to LungCare AI and explore our
+                CNN-based lung image classification
+                application.
+            </p>
+        </div>
+
+        <div class="right">
+
+            <div class="logo">LungCare AI</div>
+
+            <h2>Login Account</h2>
+            <p class="subtitle">
+                Enter your details to continue.
+            </p>
+
+            <form action="/login" method="POST">
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login →</button>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a href="/register">Register</a>
+            </div>
+
+            <div class="back">
+                <a href="/welcome">← Back to Home</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
